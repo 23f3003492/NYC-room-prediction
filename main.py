@@ -38,8 +38,12 @@ class Features(BaseModel):
 
 
 @app.get('/')
-def greet():
-    return "Hello Guyss"
+def health_check():
+    return {
+        "message": "NYC Airbnb Room Type Predictor API is running",
+        "status": "ok",
+        "endpoints": ["/predict"]
+    }
 
 
 @app.post('/predict')
